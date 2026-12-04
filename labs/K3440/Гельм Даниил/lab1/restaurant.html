@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ресторан — Столик</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container d-flex flex-wrap justify-content-between align-items-center gap-2 py-3" aria-label="Основная навигация">
+      <a class="brand" href="index.html">Столик</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="index.html">Рестораны</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container py-4 py-md-5">
+    <a class="d-inline-block mb-3" href="index.html">← Все рестораны</a>
+    <p id="missing" role="status" hidden>Ресторан не найден.</p>
+    <article id="restaurant" hidden></article>
+  </main>
+  <script src="restaurants.js" defer></script>
+  <script src="restaurant.js" defer></script>
+</body>
+</html>

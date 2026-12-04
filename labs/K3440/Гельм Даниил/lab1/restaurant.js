@@ -9,7 +9,7 @@ if (restaurant) {
   article.innerHTML = `
     <div class="row g-4 align-items-center">
       <div class="col-md-6">
-        <img class="restaurant-photo rounded-3" src="${restaurant.photo}" alt="${restaurant.alt}">
+        <img class="img-fluid rounded" src="${restaurant.photo}" alt="${restaurant.alt}">
       </div>
       <div class="col-md-6">
         <h1>${restaurant.name}</h1>
@@ -19,8 +19,8 @@ if (restaurant) {
         <p class="mb-2">Ежедневно с 12:00 до 22:00</p>
         <p class="mb-3">Средний чек ${rubles(restaurant.price)}</p>
         ${user
-          ? '<button class="btn btn-book" type="button" data-bs-toggle="modal" data-bs-target="#booking-modal">Забронировать столик</button>'
-          : `<a class="btn btn-book" href="login.html?restaurant=${restaurant.id}">Войти для бронирования</a>`}
+          ? '<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#booking-modal">Забронировать столик</button>'
+          : `<a class="btn btn-primary" href="login.html?restaurant=${restaurant.id}">Войти для бронирования</a>`}
       </div>
     </div>
     <div class="row g-4 mt-2">

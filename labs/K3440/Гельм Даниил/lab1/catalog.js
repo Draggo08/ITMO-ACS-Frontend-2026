@@ -16,14 +16,14 @@ function showRestaurants() {
   for (const restaurant of found) {
     list.innerHTML += `
       <div class="col-md-6 col-lg-4">
-        <article class="card restaurant-card h-100">
+        <article class="card h-100">
           <img class="card-img-top" src="${restaurant.photo}" alt="${restaurant.alt}">
           <div class="card-body d-flex flex-column">
             <h3 class="h5 card-title">${restaurant.name}</h3>
             <p class="text-body-secondary mb-2">${restaurant.cuisine} · ${restaurant.district}</p>
             <p class="mb-1">${restaurant.address}</p>
             <p class="mb-3">Средний чек ${rubles(restaurant.price)}</p>
-            <a class="btn btn-book align-self-start mt-auto" href="restaurant.html?id=${restaurant.id}">Подробнее</a>
+            <a class="btn btn-primary align-self-start mt-auto" href="restaurant.html?id=${restaurant.id}">Подробнее</a>
           </div>
         </article>
       </div>`;

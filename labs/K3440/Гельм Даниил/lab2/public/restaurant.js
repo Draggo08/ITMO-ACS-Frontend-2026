@@ -29,7 +29,7 @@ function showRestaurant(restaurant) {
       </section>
       <section class="col-md-6">
         <h2 class="h4">Отзывы</h2>
-        <blockquote class="bg-white border rounded-3 p-3 mb-0">«${restaurant.review}»</blockquote>
+        <blockquote class="bg-body border rounded-3 p-3 mb-0">«${restaurant.review}»</blockquote>
       </section>
     </div>`;
 

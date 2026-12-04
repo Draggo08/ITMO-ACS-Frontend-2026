@@ -3,6 +3,7 @@ const restaurant = restaurants.find(item => item.id === restaurantId);
 
 if (restaurant) {
   const article = document.querySelector('#restaurant');
+  const user = currentUser();
   document.title = restaurant.name + ' — Столик';
 
   article.innerHTML = `
@@ -17,6 +18,9 @@ if (restaurant) {
         <p class="mb-2">${restaurant.address}</p>
         <p class="mb-2">Ежедневно с 12:00 до 22:00</p>
         <p class="mb-3">Средний чек ${rubles(restaurant.price)}</p>
+        ${user
+          ? '<button class="btn btn-book" type="button" data-bs-toggle="modal" data-bs-target="#booking-modal">Забронировать столик</button>'
+          : `<a class="btn btn-book" href="login.html?restaurant=${restaurant.id}">Войти для бронирования</a>`}
       </div>
     </div>
     <div class="row g-4 mt-2">
@@ -38,6 +42,38 @@ if (restaurant) {
       </li>`;
   }
   article.hidden = false;
+
+  if (user) {
+    const bookingForm = document.querySelector('#booking-form');
+    const date = document.querySelector('#date');
+    const today = new Date();
+    date.min = today.toLocaleDateString('sv-SE');
+    date.value = date.min;
+
+    bookingForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const time = document.querySelector('#time').value;
+      const guests = Number(document.querySelector('#guests').value);
+      const error = document.querySelector('#booking-error');
+
+      if (new Date(date.value + 'T' + time) <= new Date()) {
+        error.textContent = 'Выберите время в будущем.';
+        error.hidden = false;
+        return;
+      }
+
+      const bookings = readList('stolik-bookings');
+      bookings.push({
+        email: user.email,
+        restaurantId: restaurant.id,
+        date: date.value,
+        time,
+        guests,
+      });
+      localStorage.setItem('stolik-bookings', JSON.stringify(bookings));
+      location.href = 'profile.html';
+    });
+  }
 } else {
   document.querySelector('#missing').hidden = false;
 }

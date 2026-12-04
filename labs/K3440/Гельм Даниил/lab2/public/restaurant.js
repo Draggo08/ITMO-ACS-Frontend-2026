@@ -48,6 +48,9 @@ function showRestaurant(restaurant) {
     const today = new Date();
     date.min = today.toLocaleDateString('sv-SE');
     date.value = date.min;
+    document.querySelector('#booking-modal').addEventListener('shown.bs.modal', function () {
+      date.focus();
+    });
 
     bookingForm.addEventListener('submit', async function (event) {
       event.preventDefault();

@@ -3,7 +3,7 @@ const cuisine = document.querySelector('#cuisine');
 const district = document.querySelector('#district');
 const price = document.querySelector('#price');
 const list = document.querySelector('#restaurants');
-const emptyResults = document.querySelector('#empty-results');
+const resultsStatus = document.querySelector('#results-status');
 
 let restaurants = [];
 
@@ -25,12 +25,14 @@ function showRestaurants() {
             <p class="text-body-secondary mb-2">${restaurant.cuisine} · ${restaurant.district}</p>
             <p class="mb-1">${restaurant.address}</p>
             <p class="mb-3">Средний чек ${rubles(restaurant.price)}</p>
-            <a class="btn btn-primary align-self-start mt-auto" href="restaurant.html?id=${restaurant.id}">Подробнее</a>
+            <a class="btn btn-primary align-self-start mt-auto" href="restaurant.html?id=${restaurant.id}" aria-label="Подробнее о ресторане: ${restaurant.name}">Подробнее</a>
           </div>
         </article>
       </div>`;
   }
-  emptyResults.hidden = found.length > 0;
+  resultsStatus.textContent = found.length
+    ? 'Найдено ресторанов: ' + found.length
+    : 'По этим фильтрам ничего не нашлось.';
 }
 
 filters.addEventListener('change', showRestaurants);
@@ -43,6 +45,7 @@ async function loadRestaurants() {
     restaurants = await api('/restaurants');
     showRestaurants();
   } catch {
+    resultsStatus.textContent = '';
     document.querySelector('#catalog-error').hidden = false;
   }
 }

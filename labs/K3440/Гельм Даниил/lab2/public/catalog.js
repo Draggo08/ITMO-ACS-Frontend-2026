@@ -5,15 +5,10 @@ const price = document.querySelector('#price');
 const list = document.querySelector('#restaurants');
 const resultsStatus = document.querySelector('#results-status');
 
-let restaurants = [];
+const catalogError = document.querySelector('#catalog-error');
+let requestNumber = 0;
 
-function showRestaurants() {
-  const found = restaurants.filter(function (restaurant) {
-    return (!cuisine.value || restaurant.cuisine === cuisine.value)
-      && (!district.value || restaurant.district === district.value)
-      && (!price.value || restaurant.price <= Number(price.value));
-  });
-
+function showRestaurants(found) {
   list.innerHTML = '';
   for (const restaurant of found) {
     list.innerHTML += `
@@ -35,19 +30,29 @@ function showRestaurants() {
     : 'По этим фильтрам ничего не нашлось.';
 }
 
-filters.addEventListener('change', showRestaurants);
-filters.addEventListener('reset', function () {
-  setTimeout(showRestaurants, 0);
-});
-
 async function loadRestaurants() {
+  const request = ++requestNumber;
+  const query = new URLSearchParams();
+  if (cuisine.value) query.set('cuisine', cuisine.value);
+  if (district.value) query.set('district', district.value);
+  if (price.value) query.set('price_lte', price.value);
+
+  catalogError.hidden = true;
+  resultsStatus.textContent = 'Загрузка ресторанов…';
   try {
-    restaurants = await api('/restaurants');
-    showRestaurants();
+    const found = await api('/restaurants?' + query);
+    if (request === requestNumber) showRestaurants(found);
   } catch {
+    if (request !== requestNumber) return;
+    list.innerHTML = '';
     resultsStatus.textContent = '';
-    document.querySelector('#catalog-error').hidden = false;
+    catalogError.hidden = false;
   }
 }
+
+filters.addEventListener('change', loadRestaurants);
+filters.addEventListener('reset', function () {
+  setTimeout(loadRestaurants, 0);
+});
 
 loadRestaurants();

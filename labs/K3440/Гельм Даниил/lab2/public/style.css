@@ -16,6 +16,7 @@ body {
   background-color: var(--page-background);
 }
 
+
 .site-header {
   background-color: var(--header-background);
   border-bottom: 1px solid var(--header-border);
@@ -27,6 +28,16 @@ body {
 
 .site-header a:hover {
   text-decoration: underline;
+}
+
+.d-flex a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.d-flex a:hover {
+  color: purple;
 }
 
 a {

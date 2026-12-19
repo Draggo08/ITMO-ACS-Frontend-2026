@@ -14,3 +14,13 @@ body {
 .site-header a:hover {
   text-decoration: underline;
 }
+
+.d-flex a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.d-flex a:hover {
+  color: purple;
+}
